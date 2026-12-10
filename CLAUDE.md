@@ -165,6 +165,10 @@ Source of truth → static output → embedded widget:
    old it is: red when it has not been rebuilt for 2 days (`digest.json`'s
    `generated`) or its newest notice is over 5 days old. In Dec. 2026 a
    too-brittle smoke check skipped five deploys in a row and nothing noticed.
+   Both workflows end in an `alert` job (`scripts/run_alert.sh`): a failure
+   opens one issue labelled `run-failure`, assigned to the repository owner
+   (GitHub emails an assignee; no mail credentials to keep), each further
+   failure comments on it, and the first success closes it.
 
 The React widget is the iframe embed on WordPress. The static `o/*.html` pages
 are what actually get crawled and ranked. Do not collapse these two layers —
