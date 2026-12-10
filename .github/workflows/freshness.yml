@@ -1,0 +1,32 @@
+name: Check the live site is current
+
+# Independent of the build: it asks the public site how old it is. The deploy
+# workflow's own checks only run when a deploy happens, so a run that fails
+# before deploying (five in a row, Dec. 2026) leaves the site quietly ageing.
+# This goes red when the site has not been rebuilt for two days or has no
+# notice newer than five.
+on:
+  schedule:
+    # 21:43 UTC (mid-afternoon Central), well after the morning build even on
+    # a day GitHub starts that late. An odd minute: on-the-hour jobs queue longest.
+    - cron: "43 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Ask the live site how old it is
+        env:
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
+        run: python scripts/check_fresh.py

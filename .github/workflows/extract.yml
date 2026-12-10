@@ -2,9 +2,12 @@ name: Build and deploy obituaries
 
 on:
   schedule:
-    # 11:00 UTC — 6:00 AM Central in summer (CDT), 5:00 AM in winter (CST);
+    # 09:17 UTC: 3:17 AM Central in winter (CST), 4:17 AM in summer (CDT);
     # daily, so a newly posted service date is on the site by the next morning.
-    - cron: "0 11 * * *"
+    # Not on the hour: GitHub queues on-the-hour jobs longest, and at 11:00 UTC
+    # this was starting 2 to 14 hours late (Dec. 2026). Early, so a late start
+    # still lands in the morning.
+    - cron: "17 9 * * *"
   workflow_dispatch:
     inputs:
       seed_days:

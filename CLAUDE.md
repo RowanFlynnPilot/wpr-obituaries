@@ -147,7 +147,9 @@ Source of truth → static output → embedded widget:
    (`lib/frame.js`, measured from `body.offsetHeight` so the frame can shrink
    as well as grow); copy-paste snippets + a live `embed-test.html` harness are
    in `docs/embedding.md`.
-7. `.github/workflows/extract.yml` — cron daily, about 6 AM Central (the homes
+7. `.github/workflows/extract.yml` — cron daily at 09:17 UTC, about 3–4 AM
+   Central (off the hour and early because GitHub starts scheduled runs late:
+   at 11:00 UTC it was starting 2–14 hours late; the homes
    post service dates any day; WPR's batch posts still land Mon/Wed/Fri, and
    only a new post costs a model call). Runs sync +
    render, commits the updated master back (`contents: write`), then builds the
@@ -157,7 +159,12 @@ Source of truth → static output → embedded widget:
    `verify` job then asks the **public URL** whether a reader can actually load
    the register, the widget's index and a person's page (`scripts/verify_live.py`),
    because a green deploy proves nothing about the edge: in Oct 2026 the site
-   returned 526 for five days while every run reported success.
+   returned 526 for five days while every run reported success. And because
+   `verify` only runs after a deploy, `.github/workflows/freshness.yml`
+   (`scripts/check_fresh.py`, its own daily schedule) asks the live site how
+   old it is: red when it has not been rebuilt for 2 days (`digest.json`'s
+   `generated`) or its newest notice is over 5 days old. In Dec. 2026 a
+   too-brittle smoke check skipped five deploys in a row and nothing noticed.
 
 The React widget is the iframe embed on WordPress. The static `o/*.html` pages
 are what actually get crawled and ranked. Do not collapse these two layers —
