@@ -78,12 +78,20 @@ def main() -> None:
         print(f"ok: register loads ({len(people)} people; first row {first!r})")
 
         # a surname finds its person; a slip in it still does (close spellings)
-        target = next(o["name"] for o in people if len(o["name"].split()[-1].strip('."')) >= 7
-                      and o["name"].split()[-1].isalpha())
+        # The slip must not be a name in its own right: "Lenard" for Leonard is
+        # also Tony Lenard, and a real match rightly shows no close spellings
+        # (that stopped five deploys in Dec. 2026).
+        slip_of = lambda surname: surname[:2] + surname[3:]
+        tokens = {t.strip('.,"()').lower() for o in people for t in o["name"].split()}
+        target = next(
+            o["name"] for o in people
+            if len(o["name"].split()[-1]) >= 7 and o["name"].split()[-1].isalpha()
+            and not any(t.startswith(slip_of(o["name"].split()[-1]).lower()) for t in tokens)
+        )
         surname = target.split()[-1]
         search(surname)
         check(target in names(), f"searching {surname!r} did not list {target!r}")
-        slip = surname[:2] + surname[3:]
+        slip = slip_of(surname)
         search(slip)
         check(any(surname in n for n in names()), f"the misspelling {slip!r} did not reach {surname!r}")
         print(f"ok: search finds {surname!r}, and {slip!r} reaches it")
