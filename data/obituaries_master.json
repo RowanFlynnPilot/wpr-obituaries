@@ -814,6 +814,7 @@
     "funeral_home_scrape:201781859346605": "510fd478bcac",
     "funeral_home_scrape:202073816946396": "a0344c17d4bc",
     "funeral_home_scrape:202238888402648": "35c6769a63a5",
+    "funeral_home_scrape:202926636927198": "ec527a354024",
     "funeral_home_scrape:203398698274414": "ec9219733b20",
     "funeral_home_scrape:203469341862104": "2b3412f67865",
     "funeral_home_scrape:204060666033189": "875ed420a318",
@@ -35590,6 +35591,22 @@
       "source": "funeral_home_scrape",
       "slug": "karen-l-rice-2026-ba97e5",
       "service_date": "2027-01-02"
+    },
+    {
+      "name": "Paula A. Van Blaricom",
+      "source_id": 202926636927198,
+      "source_url": "https://www.petersonkraemer.com/obituaries/paula-van-blaricom",
+      "source_date": "2026-12-20",
+      "death_year": 2026,
+      "birth_date": "1952-06-13",
+      "death_date": "2026-12-20",
+      "age": 74,
+      "funeral_home": "Peterson/Kraemer Funeral Homes & Crematory",
+      "photo_url": "https://cdn.tukioswebsites.com/76fb3015-886e-44f4-9764-308d6697a373/lg",
+      "summary": "Paula A. Van Blaricom, age 74, of Edgar, passed away on December 20, 2026.",
+      "body": "Paula A. Van Blaricom, age 74, passed away on Sunday, December 20, 2026, at Pine Meadows Memory Care in Schofield, Wisconsin.\n\nPaula was born on June 13, 1952, in Abbotsford, Wisconsin to Darrell and Ruth (Dolan) Bobbe. She graduated from Abbotsford High School in 1970 and married the love of her life, Randel Van Blaricom on August 20, 1971, at St. Bernards Catholic Church. They raised two children, Jamison and Sadie, in Dorchester, Wisconsin. Paula worked as a teacher's aide at the elementary school for many years until the family moved to Merrill, Wisconsin in 1993. She then devoted her career to educating families through the Children's Service Society of Wisconsin.\n\nShe is survived by her loving husband, Randel Van Blaricom; children, Jamison (Jessica) Van Blaricom and Sadie (Gerrid) Franke; grandchildren, Galen Franke and Elliot Franke; siblings: William Bobbe, Dan Bobbe, John Bobbe, Tom Bobbe, Amy Bobbe Hammond, and Sara Bobbe Cassidy. She was loved by many more cousins, nieces, nephews, and friends.\n\nShe was preceded in death by her parents Darrell and Ruth.\n\nA memorial service is being planned for January.\n\nOnline condolences may be expressed at www.petersonkraemer.com.",
+      "source": "funeral_home_scrape",
+      "slug": "paula-a-van-blaricom-2026-b88f8a"
     },
     {
       "name": "Ethel J. Matz",
